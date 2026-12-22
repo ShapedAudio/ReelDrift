@@ -1,0 +1,9 @@
+JUCE/
+build/
+cmake-build-*/
+*.vst3
+*.component
+*.dSYM/
+.idea/
+.vscode/
+.DS_Store
