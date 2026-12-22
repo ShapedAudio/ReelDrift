@@ -104,6 +104,7 @@ namespace
     {
         ReelDriftAudioProcessor proc;
         proc.prepareToPlay (48000.0, 512);
+        setParam (proc, "sync", 0.0f);
         setParam (proc, "time", 100.0f);
         setParam (proc, "feedback", 0.5f);
         setParam (proc, "wow", 0.0f);
@@ -163,6 +164,7 @@ namespace
     {
         ReelDriftAudioProcessor proc;
         proc.prepareToPlay (48000.0, 512);
+        setParam (proc, "sync", 0.0f);
         setParam (proc, "time", 60.0f);
         setParam (proc, "feedback", 0.6f);
         setParam (proc, "wow", 0.0f);
@@ -204,7 +206,7 @@ namespace
         setParam (writer, "drive", 0.53f);
         setParam (writer, "tone", 0.37f);
         setParam (writer, "mix", 0.64f);
-        setParam (writer, "sync", 1.0f);
+        setParam (writer, "sync", 0.0f);
         setParam (writer, "pingPong", 0.0f);
         setParam (writer, "power", 0.0f);
 
@@ -226,7 +228,7 @@ namespace
             && near ("drive", 0.53f)
             && near ("tone", 0.37f)
             && near ("mix", 0.64f)
-            && reader.apvts.getRawParameterValue ("sync")->load() > 0.5f
+            && reader.apvts.getRawParameterValue ("sync")->load() < 0.5f
             && reader.apvts.getRawParameterValue ("pingPong")->load() < 0.5f
             && reader.apvts.getRawParameterValue ("power")->load() < 0.5f,
             "State save/load round-trips all parameters");

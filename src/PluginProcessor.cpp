@@ -19,7 +19,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout ReelDriftAudioProcessor::cre
         juce::NormalisableRange<float> (20.0f, 1500.0f, 0.1f, 0.5f), 380.0f));
 
     params.push_back (std::make_unique<juce::AudioParameterBool> (
-        "sync", "Sync", false));
+        "sync", "Sync", true));
 
     params.push_back (std::make_unique<juce::AudioParameterChoice> (
         "noteDiv", "Note Division",

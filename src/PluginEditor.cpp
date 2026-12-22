@@ -313,13 +313,13 @@ void ReelDriftAudioProcessorEditor::applyPreset (int index)
     };
 
     if (index == 0)
-        setAll (115.0f, 0.22f, 0.12f, 0.15f, 0.35f, 0.68f, 0.34f, false);
+        setAll (115.0f, 0.22f, 0.12f, 0.12f, 0.28f, 0.68f, 0.28f, false);
     else if (index == 1)
-        setAll (380.0f, 0.48f, 0.25f, 0.20f, 0.30f, 0.62f, 0.38f, true);
+        setAll (380.0f, 0.40f, 0.18f, 0.14f, 0.24f, 0.62f, 0.30f, true);
     else if (index == 2)
-        setAll (520.0f, 0.72f, 0.52f, 0.38f, 0.58f, 0.44f, 0.48f, true);
+        setAll (520.0f, 0.50f, 0.28f, 0.16f, 0.30f, 0.50f, 0.30f, true);
     else
-        setAll (740.0f, 0.80f, 0.65f, 0.28f, 0.45f, 0.36f, 0.45f, true);
+        setAll (740.0f, 0.58f, 0.32f, 0.14f, 0.22f, 0.42f, 0.26f, true);
 
     repaint();
 }
@@ -811,11 +811,7 @@ void ReelDriftAudioProcessorEditor::resized()
     monitorBayBounds = { tapeBayBounds.getRight() + gap, heroY, monW, heroH };
     vuBayBounds      = { monitorBayBounds.getRight() + gap, heroY, vuW, heroH };
 
-    syncButton.setBounds     (static_cast<int> (monitorBayBounds.getRight() - 216.0f),
-                              static_cast<int> (monitorBayBounds.getBottom() - 28.0f), 50, 18);
-    noteDivBox.setBounds     (static_cast<int> (monitorBayBounds.getRight() - 162.0f),
-                              static_cast<int> (monitorBayBounds.getBottom() - 28.0f), 74, 18);
-    pingPongButton.setBounds (static_cast<int> (monitorBayBounds.getRight() - 84.0f),
+    pingPongButton.setBounds (static_cast<int> (monitorBayBounds.getRight() - 86.0f),
                               static_cast<int> (monitorBayBounds.getBottom() - 28.0f), 74, 18);
 
     deckBounds = { padX, heroY + heroH + 20.0f, innerW, 274.0f };
@@ -826,10 +822,12 @@ void ReelDriftAudioProcessorEditor::resized()
 
     const int heroKnob = 122;
     const int medKnob = 100;
-    const int heroY2 = static_cast<int> (deckBounds.getY() + 68.0f);
-    const int medY = static_cast<int> (deckBounds.getY() + 80.0f);
+    const int heroY2 = static_cast<int> (deckBounds.getY() + 48.0f);
+    const int medY = static_cast<int> (deckBounds.getY() + 72.0f);
 
     timeSlider.setBounds     (static_cast<int> (delayGroupBounds.getX() + 30.0f),  heroY2, heroKnob, heroKnob);
+    syncButton.setBounds     (static_cast<int> (delayGroupBounds.getX() + 26.0f),  static_cast<int> (deckBounds.getY() + 216.0f), 54, 24);
+    noteDivBox.setBounds     (static_cast<int> (delayGroupBounds.getX() + 86.0f),  static_cast<int> (deckBounds.getY() + 216.0f), 78, 24);
     feedbackSlider.setBounds (static_cast<int> (delayGroupBounds.getX() + 174.0f), medY,   medKnob, medKnob);
 
     wowSlider.setBounds     (static_cast<int> (motionGroupBounds.getX() + 26.0f),  medY, medKnob, medKnob);
