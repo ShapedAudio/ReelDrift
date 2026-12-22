@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'LICENSE'
+  pull_request:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - 'LICENSE'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache JUCE source
+        id: cache-juce
+        uses: actions/cache@v4
+        with:
+          path: JUCE
+          key: juce-source-v1
+
+      - name: Checkout JUCE
+        if: steps.cache-juce.outputs.cache-hit != 'true'
+        run: git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: Install Ninja
+        run: brew install ninja
+
+      - name: Configure CMake
+        run: >
+          cmake -G Ninja -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DREELDRIFT_BUILD_TESTS=ON
+          -DREELDRIFT_COPY_AFTER_BUILD=OFF
+          -DREELDRIFT_ENABLE_LTO=OFF
+
+      - name: Build VST3, AU & Tests
+        run: cmake --build build --target ReelDrift_VST3 ReelDrift_AU ReelDriftTests -j
+
+      - name: Run DSP unit tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Package macOS plugin bundles
+        run: |
+          mkdir -p dist
+          cp -R build/ReelDrift_artefacts/Release/VST3/ReelDrift.vst3 dist/
+          cp -R build/ReelDrift_artefacts/Release/AU/ReelDrift.component dist/
+          cd dist && zip -r "../ReelDrift-macOS.zip" ReelDrift.vst3 ReelDrift.component
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReelDrift-macOS
+          path: ReelDrift-macOS.zip
+
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache JUCE source
+        id: cache-juce
+        uses: actions/cache@v4
+        with:
+          path: JUCE
+          key: juce-source-v1
+
+      - name: Checkout JUCE
+        if: steps.cache-juce.outputs.cache-hit != 'true'
+        run: git clone --depth 1 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: Configure CMake
+        run: >
+          cmake -B build
+          -DCMAKE_BUILD_TYPE=Release
+          -DREELDRIFT_BUILD_TESTS=ON
+          -DREELDRIFT_COPY_AFTER_BUILD=OFF
+          -DREELDRIFT_ENABLE_LTO=OFF
+
+      - name: Build VST3 & Tests
+        run: cmake --build build --config Release --target ReelDrift_VST3 ReelDriftTests -- /m
+
+      - name: Run DSP unit tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package Windows VST3 bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -Recurse "build/ReelDrift_artefacts/Release/VST3/ReelDrift.vst3" "dist/ReelDrift.vst3"
+          Compress-Archive -Path "dist/ReelDrift.vst3" -DestinationPath "ReelDrift-Windows.zip" -Force
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReelDrift-Windows
+          path: ReelDrift-Windows.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [ build-macos, build-windows ]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ReelDrift-macOS
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ReelDrift-Windows
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ReelDrift-macOS.zip
+            ReelDrift-Windows.zip
+          generate_release_notes: true
