@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReelDrift — Analog Tape Delay</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="description"
+    content="An analog stereo tape delay &amp; echo plugin built for control, warmth, and real understanding of your space." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ReelDrift — Analog Tape Delay" />
+  <meta property="og:description"
+    content="An analog stereo tape delay &amp; echo plugin built for control, warmth, and real understanding of your space." />
+  <meta property="og:url" content="https://shapedaudio.com/ReelDrift/" />
+  <meta property="og:image" content="https://shapedaudio.com/ReelDrift/assets/og-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ReelDrift — Analog Tape Delay" />
+  <meta name="twitter:description"
+    content="An analog stereo tape delay &amp; echo plugin built for control, warmth, and real understanding of your space." />
+  <meta name="twitter:image" content="https://shapedaudio.com/ReelDrift/assets/og-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="wood-rail left"></div>
+  <div class="wood-rail right"></div>
+
+  <header class="topbar">
+    <div class="brand-plaque">ReelDrift</div>
+    <nav class="nav">
+      <a href="#monitor">Preview</a>
+      <a href="#controls">Controls</a>
+      <a href="#story">Philosophy</a>
+      <a href="#install">Install</a>
+    </nav>
+    <div class="status-pill">
+      <span class="lamp"></span>
+      <span>VST3 &amp; AU</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MODEL RD-01 &middot; OPEN-SOURCE AUDIO PLUGIN</p>
+      <h1>See every repeat fade, wobble, and saturate.</h1>
+      <p class="lead">
+        A retro-analog stereo tape delay that pairs spinning NAB aluminum reels with a live CRT echo-tap monitor &mdash;
+        built so you can shape space, motion, and feedback warmth with both your ears and eyes.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#install">Download Free</a>
+        <a class="btn secondary" href="https://github.com/ShapedAudio/ReelDrift" target="_blank" rel="noopener">View
+          Source on GitHub</a>
+      </div>
+    </section>
+
+    <section id="monitor" class="showcase-bay">
+      <div class="showcase-header">
+        <div>
+          <span class="panel-title">LIVE HARDWARE PREVIEW</span>
+          <span class="panel-sub">Rendered directly from the ReelDrift plugin UI</span>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Preset preview">
+          <button class="mode-btn active" data-img="assets/reeldrift-warm.png"
+            data-caption="WARM ECHO — Synced 1/8D ping-pong repeats with gentle tape motion">WARM ECHO</button>
+          <button class="mode-btn" data-img="assets/reeldrift-dub.png"
+            data-caption="DUB DRIFT — 1/4 tape echo with deeper wow, flutter, and saturated feedback">DUB DRIFT</button>
+          <button class="mode-btn" data-img="assets/reeldrift-ghost.png"
+            data-caption="GHOST TAIL — 1/4D atmospheric decay with darker low-pass damping">GHOST TAIL</button>
+        </div>
+      </div>
+
+      <div class="frame-shell">
+        <img id="preview-image" src="assets/reeldrift-warm.png" alt="ReelDrift running in WARM ECHO preset" />
+      </div>
+      <p id="preview-caption" class="frame-caption">WARM ECHO &mdash; Synced 1/8D ping-pong repeats with gentle tape motion</p>
+    </section>
+
+    <section id="controls" class="deck-section">
+      <div class="section-heading">
+        <p class="eyebrow">SIGNAL ARCHITECTURE</p>
+        <h2>Every knob earns its place.</h2>
+      </div>
+
+      <div class="control-grid">
+        <article class="bay-card">
+          <span class="bay-tag">DELAY &amp; SYNC</span>
+          <h3>Locked to your groove</h3>
+          <p>Host-synced by default so your repeats sit straight on the grid from the first click, or switch off
+            <strong>SYNC</strong> for smooth free delay times from slapback to long ambient throws.</p>
+          <ul class="spec-list">
+            <li><span>TIME</span><span>20 &ndash; 1500 ms free</span></li>
+            <li><span>SYNC</span><span>1/16, 1/8, 1/8D, 1/4, 1/4D, 1/2</span></li>
+            <li><span>PING-PONG</span><span>True stereo tap bounce</span></li>
+          </ul>
+        </article>
+
+        <article class="bay-card featured">
+          <span class="bay-tag">TAPE MOTION</span>
+          <h3>Alive, never static</h3>
+          <p>Independent <strong>Wow</strong> and <strong>Flutter</strong> modulators breathe organic pitch drift into
+            every repeat while the dual NAB aluminum reels visibly respond to your speed and motion.</p>
+          <ul class="spec-list">
+            <li><span>WOW</span><span>Slow capstan drift</span></li>
+            <li><span>FLUTTER</span><span>Fast tape wobble</span></li>
+            <li><span>TRANSPORT</span><span>Live animated NAB reels</span></li>
+            <li><span>ECHO VU</span><span>Amber feedback meter</span></li>
+          </ul>
+        </article>
+
+        <article class="bay-card">
+          <span class="bay-tag">FEEDBACK COLOR</span>
+          <h3>Warm repeats, clean lows</h3>
+          <p>Shape the character of the echo tail inside the feedback loop with <strong>Drive</strong> saturation, a
+            low-pass <strong>Tone</strong> control, and a built-in 120 Hz high-pass filter so low-end stays tight.</p>
+          <ul class="spec-list">
+            <li><span>DRIVE</span><span>FilthyRich-style tanh sat</span></li>
+            <li><span>TONE</span><span>Low-pass damping + 120 Hz HP</span></li>
+            <li><span>MIX</span><span>0&ndash;100% dry/wet blend</span></li>
+            <li><span>WORKFLOW</span><span>A/B, Presets, Zoom</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="story-bay">
+      <div class="story-inner">
+        <p class="eyebrow">BUILT IN THE OPEN &middot; WITH AI</p>
+        <blockquote>
+          &ldquo;No black boxes, no gimmicks &mdash; and no secrets about how it&rsquo;s built.&rdquo;
+        </blockquote>
+        <p class="story-copy">
+          ReelDrift is the second plugin by Shaped Audio, following FilthyRich. It is developed transparently in C++ and
+          JUCE using AI-assisted coding and design workflows alongside hands-on producer testing and iteration. Shared
+          openly under the MIT License.
+        </p>
+      </div>
+    </section>
+
+    <section id="install" class="install-section">
+      <div class="section-heading">
+        <p class="eyebrow">GET STARTED</p>
+        <h2>Install in under a minute.</h2>
+      </div>
+
+      <div class="install-grid">
+        <div class="bay-card">
+          <span class="bay-tag">MACOS &middot; VST3 &amp; AU</span>
+          <p>Download <strong>ReelDrift-macOS.zip</strong>, unzip it, and move the bundles to:</p>
+          <ul class="spec-list">
+            <li><span>VST3</span><span>~/Library/Audio/Plug-Ins/VST3/</span></li>
+            <li><span>AU</span><span>~/Library/Audio/Plug-Ins/Components/</span></li>
+          </ul>
+          <p class="note" style="margin-bottom: 10px;"><strong>macOS says it can&rsquo;t be opened?</strong><br />
+            Because this free build isn&rsquo;t Apple-signed yet, open <strong>Terminal</strong>, paste this line once, and rescan in your DAW:</p>
+          <pre><code>xattr -cr ~/Library/Audio/Plug-Ins/VST3/ReelDrift.vst3 ~/Library/Audio/Plug-Ins/Components/ReelDrift.component</code></pre>
+          <p style="margin-top: auto; padding-top: 8px; margin-bottom: 0;"><a class="btn primary" href="https://github.com/ShapedAudio/ReelDrift/releases/latest" target="_blank" rel="noopener">Download for macOS</a></p>
+        </div>
+
+        <div class="bay-card">
+          <span class="bay-tag">WINDOWS &middot; VST3</span>
+          <p>Download <strong>ReelDrift-Windows.zip</strong>, unzip it, and move <strong>ReelDrift.vst3</strong> to:</p>
+          <ul class="spec-list">
+            <li><span>VST3</span><span>C:\Program Files\Common Files\VST3\</span></li>
+          </ul>
+          <p class="note">Then open your DAW and rescan plugins. Built automatically via GitHub Actions and checked by our DSP unit test suite (delay timing, sync lock, feedback stability, and smooth bypass).</p>
+          <p style="margin-top: auto; padding-top: 8px; margin-bottom: 0;"><a class="btn secondary" href="https://github.com/ShapedAudio/ReelDrift/releases/latest" target="_blank" rel="noopener">Download for Windows</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MODEL RD-01 &middot; REELDRIFT &middot; MIT LICENSE</span>
+    <span><a href="https://shapedaudio.com/" style="color: inherit; text-decoration: none;">Shaped Audio</a> &middot; Built transparently with AI.</span>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.mode-btn');
+    const previewImg = document.getElementById('preview-image');
+    const previewCaption = document.getElementById('preview-caption');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        previewImg.src = btn.dataset.img;
+        previewCaption.textContent = btn.dataset.caption;
+      });
+    });
+  </script>
+</body>
+
+</html>
